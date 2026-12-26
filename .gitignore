@@ -1,0 +1,11 @@
+*.html
+!web/deck.html
+agent-wrapped-*.html
+*.json
+candidates.json
+anecdotes.json
+wrapped_data.json
+highlights.json
+__pycache__/
+*.pyc
+.DS_Store

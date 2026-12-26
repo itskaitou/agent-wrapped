@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#14060d" />
+<title>Agent Wrapped __YEAR__ · Holiday Edition</title>
+<style id="boot-font">
+__BOOT_FONT_CSS__
+</style>
+<style id="boot-style">
+/* The splash: everything it needs is in this block, so it paints from the first packets. Every rule is under #bootLoader, so the deck's own stylesheet can land later without moving a thing. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #16050d; }
+#bootLoader { position: fixed; inset: 0; z-index: 1000; height: 100vh; height: 100dvh; overflow: hidden; color: #fff3df; font: 600 max(15px, 1.9vh)/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; cursor: progress;
+  background: radial-gradient(85% 46% at 50% 104%, #8c1a2b 0, rgba(110,16,38,.55) 46%, transparent 100%), radial-gradient(120% 70% at 50% 26%, #14342f 0, rgba(28,16,34,.6) 58%, transparent 100%), #1c0612; }
+#bootLoader * { box-sizing: border-box; margin: 0; padding: 0; }
+#bootLoader.out { opacity: 0; transform: scale(1.03); pointer-events: none; transition: opacity .52s ease, transform .52s cubic-bezier(.3, 0, .3, 1); }
+#bootLoader > * { position: absolute; }
+#bootLoader .bl-fill { inset: 0; pointer-events: none; }
+/* her own colours, melted into the velvet around the picture */
+#bootLoader #bootGlow { left: -10%; top: -10%; width: 120%; height: 120%; filter: blur(38px) saturate(1.15); opacity: 0; transition: opacity .7s ease; }
+#bootLoader #bootGlow.on { opacity: .42; }
+/* A tall phone is narrower than the picture. The height stops at 152vw, so the outer two of the five keep their faces; velvet takes over below. */
+#bootLoader #bootHero { left: 0; top: 0; z-index: 1; display: block; width: 100%; height: min(100%, 152vw); object-fit: cover; object-position: 50% 24%; animation: blIn .45s ease both;
+  -webkit-mask-image: linear-gradient(#000 66%, transparent 99%); mask-image: linear-gradient(#000 66%, transparent 99%); }
+#bootLoader #bootHero[src=""] { display: none; }
+#bootLoader .bl-scrim { z-index: 2; background: linear-gradient(transparent 42%, rgba(64,8,24,.5) 60%, rgba(52,6,20,.9) 76%, #2a0511 100%); }
+#bootLoader .bl-candle { z-index: 2; background: radial-gradient(70% 30% at 50% 100%, rgba(255,164,72,.42), transparent 100%); animation: blCandle 3.4s ease-in-out infinite alternate; }
+/* golden dust: scattered tiles that fall by exactly one tile, so the loop has no seam. Two sizes that never line up hide the repeat. */
+#bootLoader .bl-dust { inset: -370px 0 0; z-index: 3; background-size: 410px 370px; animation: blFall 19s linear infinite; background-image: radial-gradient(circle at 41px 57px, #ffe6ad 0 1.4px, transparent 2.3px), radial-gradient(circle at 187px 23px, rgba(255,250,240,.9) 0 1px, transparent 1.9px), radial-gradient(circle at 322px 118px, #ffd27a 0 1.7px, transparent 2.6px), radial-gradient(circle at 96px 171px, rgba(255,250,240,.9) 0 1.1px, transparent 2.0px), radial-gradient(circle at 251px 214px, #ffe6ad 0 1.3px, transparent 2.2px), radial-gradient(circle at 371px 287px, rgba(255,250,240,.9) 0 1px, transparent 1.9px), radial-gradient(circle at 28px 302px, #ffd27a 0 1.6px, transparent 2.5px), radial-gradient(circle at 163px 338px, #ffe6ad 0 1.2px, transparent 2.1px); }
+#bootLoader .bl-dust.far { inset: -290px 0 0; background-size: 227px 290px; opacity: .55; animation: blFall2 26s linear infinite; background-image: radial-gradient(circle at 19px 83px, rgba(255,250,240,.9) 0 1px, transparent 1.9px), radial-gradient(circle at 121px 31px, #ffe6ad 0 1.2px, transparent 2.1px), radial-gradient(circle at 203px 149px, rgba(255,250,240,.9) 0 0.9px, transparent 1.8px), radial-gradient(circle at 68px 218px, #ffd27a 0 1.1px, transparent 2.0px), radial-gradient(circle at 171px 262px, rgba(255,250,240,.9) 0 0.9px, transparent 1.8px); }
+#bootLoader .bl-star { z-index: 3; width: var(--s); height: var(--s); background: radial-gradient(circle, #fff 0 12%, #ffe3a0 34%, #ffc861 100%); clip-path: polygon(50% 0, 55% 45%, 100% 50%, 55% 55%, 50% 100%, 45% 55%, 0 50%, 45% 45%); animation: blTwinkle 2.8s ease-in-out var(--d) infinite both; }
+#bootLoader .bl-copy { z-index: 4; left: 0; right: 0; bottom: max(6.5vh, calc(env(safe-area-inset-bottom) + 30px)); display: flex; flex-direction: column; align-items: center; text-align: center; }
+#bootLoader .bl-mast { font: 400 min(16.4vw, 13vh, 118px)/.9 "Shrikhand", "Cooper Black", Georgia, serif; filter: drop-shadow(0 2px 0 rgba(66,8,20,.85)) drop-shadow(0 10px 22px rgba(20,0,8,.6)); }
+#bootLoader .bl-foil { display: block; padding: .06em .12em; margin: -.06em 0; color: #ffd27a; background: linear-gradient(172deg, #fff7e0 12%, #ffdc92 34%, #dc9c34 52%, #fff0c4 63%, #e2a640 86%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+#bootLoader .bl-mast .bl-foil:first-child { font-size: .74em; }
+#bootLoader .bl-year { display: flex; align-items: center; gap: 12px; margin-top: 10px; font: 400 min(8vw, 5vh, 38px)/1 "Shrikhand", "Cooper Black", Georgia, serif; }
+#bootLoader .bl-year::before, #bootLoader .bl-year::after { content: ""; width: min(15vw, 76px); height: 1.5px; background: linear-gradient(90deg, transparent, #f0bb5c); }
+#bootLoader .bl-year::after { transform: scaleX(-1); }
+/* one spot, two lives: the progress bar while it loads, the play button once it is ready. Both share a grid cell, so the title never moves. */
+#bootLoader .bl-slot { display: grid; margin-top: min(2.6vh, 22px); }
+#bootLoader .bl-load, #bootLoader .bl-actions { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; }
+#bootLoader .bl-load { height: 60px; justify-content: center; transition: opacity .26s ease .16s, transform .34s ease .16s; }
+#bootLoader .bl-actions { opacity: 0; visibility: hidden; transform: translateY(10px) scale(.92); font-family: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+#bootLoader.ready { cursor: default; }
+#bootLoader.ready .bl-load { opacity: 0; transform: scale(.94); }
+#bootLoader.ready .bl-actions { opacity: 1; visibility: visible; transform: none; transition: opacity .34s ease .3s, transform .6s cubic-bezier(.2, 1.3, .4, 1) .3s; }
+#bootLoader button { -webkit-appearance: none; appearance: none; border: 0; cursor: pointer; font-family: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+#bootLoader button:focus-visible { outline: 3px solid #fff6df; outline-offset: 4px; }
+#bootLoader #bootPlay { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; height: 60px; padding: 0 32px 0 26px; border-radius: 99px; color: #2a0a12; font-size: 19px; font-weight: 700; line-height: 1; white-space: nowrap;
+  background: linear-gradient(180deg, #fff3d0, #ffd98c 44%, #eeb252); box-shadow: inset 0 1.5px 0 rgba(255,255,255,.85), inset 0 -2px 0 rgba(150,82,14,.38), 0 0 0 1px rgba(255,226,164,.5), 0 10px 26px rgba(24,0,8,.55); transition: transform .16s ease, filter .2s ease; }
+#bootLoader #bootPlay::before { content: ""; position: absolute; inset: -30px -38px; z-index: -1; border-radius: 99px; background: radial-gradient(closest-side, rgba(255,196,96,.62), rgba(255,170,70,.2) 62%, transparent); pointer-events: none; animation: blHalo 2.6s ease-in-out infinite alternate; }
+#bootLoader #bootPlay:hover { filter: brightness(1.06); }
+#bootLoader #bootPlay:active { transform: scale(.965); filter: brightness(.96); }
+#bootLoader #bootPlay svg { display: block; width: 21px; height: 21px; fill: currentColor; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; }
+#bootLoader #bootHint { margin-top: 12px; font-size: 15px; font-weight: 600; line-height: 1.35; color: #ffe9c4; text-shadow: 0 1px 8px rgba(30,0,10,.8); }
+#bootLoader #bootMsg { min-height: 1.4em; color: #ffe9c4; text-shadow: 0 1px 8px rgba(30,0,10,.8); }
+#bootLoader .bl-track { position: relative; width: min(74vw, 320px); height: 5px; margin-top: 11px; border-radius: 9px; overflow: hidden; background: rgba(255,226,170,.2); box-shadow: 0 0 0 1px rgba(255,214,138,.16), 0 0 22px rgba(255,176,84,.3); }
+#bootLoader #bootBar { position: absolute; inset: 0; overflow: hidden; border-radius: 9px; background: linear-gradient(90deg, #c98a2c, #ffd98a 70%, #fff3d2); transform: translateX(-88%); transition: transform .7s cubic-bezier(.2, .8, .3, 1); }
+#bootLoader #bootBar::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.85) 50%, transparent 70%); animation: blSheen 1.9s ease-in-out infinite; }
+/* nearly square: the whole picture, smaller, so the title stays below every face */
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 11/10) {
+  #bootLoader #bootHero { left: calc(50% - 32vh); width: 64vh; height: 80vh; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(#000 60%, transparent 96%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent), linear-gradient(#000 60%, transparent 96%); mask-composite: intersect; }
+  #bootLoader .bl-mast { font-size: min(13vw, 10.5vh); }
+  #bootLoader { background: radial-gradient(62vh 74vh at 50% 20%, #0c1f27 0 36%, transparent 100%), radial-gradient(85% 46% at 50% 104%, #8c1a2b 0, rgba(110,16,38,.55) 46%, transparent 100%), #240816; }
+  #bootLoader #bootGlow.on { opacity: .16; }
+}
+/* a wide screen shows the whole picture, feathered into the velvet, with the title beside it */
+@media (min-aspect-ratio: 11/10) {
+  #bootLoader { --r: max(3vw, calc(50vw - 78vh)); background: radial-gradient(78vh 92vh at calc(100% - var(--r) - 40vh) 24%, #0c1f27 0 42%, transparent 100%), radial-gradient(70% 50% at 50% 106%, #8c1a2b 0, rgba(110,16,38,.5) 46%, transparent 100%), radial-gradient(60% 80% at 12% 40%, #46102c 0, transparent 100%), #1c0612; }
+  #bootLoader #bootGlow.on { opacity: .2; }
+  #bootLoader #bootHero { left: auto; right: var(--r); width: 80vh; height: 100%; object-position: 50% 20%;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent), linear-gradient(#000 80%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 12%, #000 90%, transparent), linear-gradient(#000 80%, transparent); mask-composite: intersect; }
+  #bootLoader .bl-scrim { background: linear-gradient(transparent 68%, rgba(42,5,17,.7) 100%), linear-gradient(90deg, rgba(42,5,17,.72), transparent 56%); }
+  #bootLoader .bl-copy { right: auto; left: max(5vw, calc(50vw - 82vh)); top: 0; bottom: 0; justify-content: center; align-items: flex-start; text-align: left; }
+  #bootLoader .bl-mast { font-size: min(8.2vw, 17vh, calc((92vw - 66vh) / 5.3)); margin-left: -.1em; }
+  #bootLoader .bl-year { margin-top: 1.6vh; font-size: min(4vw, 7vh, 60px); } #bootLoader .bl-year::before { display: none; } #bootLoader .bl-year::after { width: 14vw; }
+  #bootLoader .bl-track { width: min(32vw, 360px); }
+  #bootLoader .bl-load, #bootLoader .bl-actions { align-items: flex-start; }
+  #bootLoader #bootHint { margin-left: 6px; }
+}
+/* a small card or a short phone: a slimmer button and tighter spacing, so the title stays off their faces */
+@media (max-aspect-ratio: 11/10) and (max-height: 480px), (max-aspect-ratio: 4/5) and (max-height: 680px) {
+  #bootLoader .bl-copy { bottom: max(3vh, calc(env(safe-area-inset-bottom) + 14px)); }
+  #bootLoader .bl-year { margin-top: 5px; } #bootLoader .bl-slot { margin-top: min(2.2vh, 14px); }
+  #bootLoader .bl-load { height: 48px; } #bootLoader .bl-track { margin-top: 8px; }
+  #bootLoader #bootPlay { height: 48px; padding: 0 26px 0 21px; font-size: 17px; } #bootLoader #bootPlay::before { inset: -22px -30px; }
+  #bootLoader #bootHint { margin-top: 8px; font-size: 14px; }
+}
+@media (min-aspect-ratio: 4/5) and (max-aspect-ratio: 11/10) and (max-height: 480px) { #bootLoader .bl-mast { font-size: min(11vw, 9.5vh); } #bootLoader .bl-year { font-size: 17px; } }
+@keyframes blIn { from { opacity: 0; } }
+@keyframes blCandle { from { opacity: .55; } 40% { opacity: .9; } 60% { opacity: .7; } to { opacity: 1; } }
+@keyframes blFall { to { transform: translate3d(0, 370px, 0); } }
+@keyframes blFall2 { to { transform: translate3d(0, 290px, 0); } }
+@keyframes blTwinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(-12deg); } 50% { opacity: 1; transform: scale(1) rotate(8deg); } }
+@keyframes blHalo { from { opacity: .5; transform: scale(.94); } to { opacity: 1; transform: scale(1.05); } }
+@keyframes blSheen { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { #bootLoader *, #bootLoader *::before, #bootLoader *::after { animation: none !important; transition: none !important; } #bootLoader.out { transform: none; } }
+</style>
+</head>
+<body>
+<!-- The words come before the picture, so a slow connection reads the title while its 190 KB are still on the way. -->
+<div id="bootLoader">
+  <canvas id="bootGlow" width="32" height="40" aria-hidden="true"></canvas>
+  <div class="bl-fill bl-scrim"></div>
+  <div class="bl-fill bl-candle"></div>
+  <div class="bl-fill bl-dust far"></div>
+  <div class="bl-fill bl-dust"></div>
+  <i class="bl-star" style="--s:26px;--d:0s;left:12%;top:9%"></i>
+  <i class="bl-star" style="--s:18px;--d:-1.100s;left:79%;top:6%"></i>
+  <i class="bl-star" style="--s:34px;--d:-1.900s;left:88%;top:21%"></i>
+  <i class="bl-star" style="--s:16px;--d:-.6s;left:5%;top:33%"></i>
+  <i class="bl-star" style="--s:22px;--d:-2.300s;left:92%;top:55%"></i>
+  <i class="bl-star" style="--s:20px;--d:-1.500s;left:9%;top:62%"></i>
+  <div class="bl-copy">
+    <div class="bl-mast"><span class="bl-foil">AGENT</span><span class="bl-foil">WRAPPED</span></div>
+    <div class="bl-year"><span class="bl-foil">__YEAR__</span></div>
+    <div class="bl-slot">
+      <div class="bl-load">
+        <p id="bootMsg" role="status">Warming up the elves…</p>
+        <div class="bl-track" id="bootTrack" role="progressbar" aria-label="Loading your Wrapped" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12"><i id="bootBar"></i></div>
+      </div>
+      <div class="bl-actions" id="bootActions" role="group" aria-label="Start your Wrapped" inert>
+        <button type="button" id="bootPlay" aria-describedby="bootHint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.600v14.800L19.500 12z"/></svg><span>Play __YEAR__ Wrapped</span></button>
+        <p id="bootHint">Tap to play with music</p>
+      </div>
+    </div>
+  </div>
+  <img id="bootHero" src="__HERO_URI__" alt="" draggable="false">
+</div>
+<script>
+/* The splash's remote control. step() moves the bar as each part of this file arrives, ready() turns the bar into the play button, dismiss() lifts the curtain, once, for good.
+   Only a tap on the play button lifts it: that tap is also what lets a browser play music. */
+window.__awBoot = (() => {
+  const $id = (id) => document.getElementById(id), el = $id("bootLoader"), hero = $id("bootHero");
+  let at = 12, gone = false, claimed = false, onEnter = null;
+  function step(pct, text) {
+    if (gone) return; at = Math.max(at, Math.min(100, pct));
+    $id("bootBar").style.transform = `translateX(${at - 100}%)`; $id("bootTrack").setAttribute("aria-valuenow", at); if (text) $id("bootMsg").textContent = text;
+  }
+  function ready(enter) {
+    if (gone || onEnter) return; onEnter = enter; step(100, "Your Wrapped is ready");
+    $id("bootActions").inert = false; el.classList.add("ready");
+  }
+  function choose() {
+    if (gone || !onEnter) return;
+    try { onEnter(true); } finally { dismiss(); }
+  }
+  function dismiss() {
+    if (gone) return; gone = true; removeEventListener("error", failed); removeEventListener("keydown", onKey);
+    const ms = matchMedia("(prefers-reduced-motion: reduce)").matches ? 160 : 520;
+    el.inert = true; el.style.transitionDuration = ms + "ms"; el.classList.add("out"); setTimeout(() => el.remove(), ms + 60);
+  }
+  /* A script that breaks must never leave anyone behind the curtain. Once the deck has claimed the splash, it always gets to ready() by itself. */
+  function failed() { if (!claimed) dismiss(); }
+  /* Space or Enter plays, wherever the focus is */
+  function onKey(e) {
+    if (!onEnter || e.repeat || e.metaKey || e.ctrlKey || e.altKey || (e.key !== " " && e.key !== "Enter")) return;
+    e.preventDefault(); e.stopImmediatePropagation(); choose(); /* this press is spent: the deck must not turn a page with it too */
+  }
+  $id("bootPlay").onclick = () => choose();
+  addEventListener("error", failed); addEventListener("keydown", onKey);
+  if (hero.getAttribute("src")) hero.decode().then(() => { const c = $id("bootGlow"); if (c) { c.getContext("2d").drawImage(hero, 0, 0, c.width, c.height); c.classList.add("on"); } }).catch(() => {});
+  return { step, ready, dismiss, claim() { claimed = true; }, get gone() { return gone; } };
+})();
+</script>
+<style id="deck-style">
+__FONT_CSS__
+__CSS__
+</style>
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+
+<header class="bar">
+  <div class="brand"><b>Agent Wrapped</b><span id="demoTag" hidden>Demo data</span></div>
+  <div class="jukebox" id="jukebox">
+    <div class="juke" id="juke" role="group" aria-label="Holiday record player">
+      <button type="button" id="jukePlay" aria-pressed="false" aria-label="Play music" title="Play or pause music (M)"><i class="disc" aria-hidden="true"></i><i class="sheen" aria-hidden="true"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7.500 4.200v15.600L20 12z"/><path class="i-pause" d="M5.500 4.500h4.500v15H5.500zM14 4.500h4.500v15H14z"/></svg></button>
+      <button type="button" class="juke-pick" id="jukePick" aria-expanded="false" aria-controls="jukeMenu" title="Songs and volume"><span class="now"><span id="jukeTitle"></span></span><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.500 6 6 6-6"/></svg></button>
+      <span class="groove" aria-hidden="true"><i id="jukeBar"></i></span>
+    </div>
+    <div class="juke-menu" id="jukeMenu" role="group" aria-label="Songs and volume">
+      <ol id="jukeList"></ol>
+      <label class="vol" id="jukeVolRow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9.200a4 4 0 0 1 0 5.600M18 6.700a7.500 7.500 0 0 1 0 10.600"/></svg><input type="range" id="jukeVol" min="0" max="100" value="100" aria-label="Music volume"><output id="jukeVolOut" for="jukeVol">100%</output></label>
+    </div>
+  </div>
+  <div class="tools">
+    <button type="button" id="btnPlay" aria-pressed="false" title="Play or pause (P)"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.5v13l11-6.5z"/><path class="i-pause" d="M7.5 5.5h3v13h-3zM13.5 5.5h3v13h-3z"/></svg><span class="lbl">Play</span></button>
+    <button type="button" id="btnPrivacy" aria-pressed="false" aria-label="Hide repo names" title="Hide repo names everywhere, including the PNG (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.8 12S6 5.8 12 5.8 21.200 12 21.200 12 18 18.200 12 18.200 2.800 12 2.800 12z"/><circle cx="12" cy="12" r="2.600"/><path class="i-on" d="m4.500 19.500 15-15"/></svg><span class="lbl">Hide Repos</span></button>
+    <button type="button" id="btnSave" class="solid" aria-label="Save this slide as a PNG" title="Save this slide as a PNG (S)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M5 19.500h14"/></svg><span class="lbl">Save PNG</span></button>
+  </div>
+  <div class="xacts" id="embedActs" hidden>
+    <a class="mk" id="embedMake" href="https://github.com/itskaitou/agent-wrapped" target="_blank" rel="noopener noreferrer">Make your own ↗</a>
+    <a class="open-full" id="embedFull" target="_blank" rel="noopener noreferrer" title="Open full screen" aria-label="Open full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 4.500h6v6M19.500 4.500l-15 15M10.500 19.500h-6v-6"/></svg></a>
+  </div>
+</header>
+
+<main class="deck" id="deck" aria-roledescription="carousel" aria-label="Agent Wrapped __YEAR__">
+  <div class="stage" id="stage">
+    <div class="tilt" id="tilt">
+      <div id="slides"></div>
+      <div class="hud" id="hud"></div>
+      <canvas id="fxFront" aria-hidden="true"></canvas>
+    </div>
+  </div>
+  <button type="button" class="arrow prev" id="prevBtn" aria-label="Previous slide"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.500 5.500 8 12l6.500 6.500"/></svg></button>
+  <button type="button" class="arrow next" id="nextBtn" aria-label="Next slide"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.500 5.500 16 12l-6.500 6.500"/></svg></button>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="own-modal" id="ownModal" hidden role="dialog" aria-modal="true" aria-labelledby="ownTitle">
+  <div class="own-card">
+    <button type="button" class="own-x" id="ownClose" aria-label="Close">×</button>
+    <h2 class="show" id="ownTitle">Get your own Wrapped</h2>
+    <p class="own-sub">Paste into Claude Code, Codex, Cursor, Windsurf, Gemini CLI, Antigravity, Cline, or Aider:</p>
+    <div class="own-box"><code id="ownPrompt">Read https://github.com/itskaitou/agent-wrapped (clone it and follow SKILL.md) to generate my 2026 Agent Wrapped.</code></div>
+    <button type="button" class="cta own-copy" id="ownCopy">Copy prompt</button>
+    <a class="own-gh" href="https://github.com/itskaitou/agent-wrapped" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+  </div>
+</div>
+<div class="own-modal share-modal" id="shareModal" hidden role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="own-card share-card">
+    <button type="button" class="own-x" id="shareClose" aria-label="Close">×</button>
+    <div class="sh-stage">
+      <img id="sharePreview" alt="Your 2026 Agent Wrapped share card preview">
+      <div class="sh-spin" id="shareSpin">Drawing card…</div>
+    </div>
+    <div class="sh-panel">
+      <h2 class="show" id="shareTitle">Share to X</h2>
+      <p class="sh-status" id="shareStatus" aria-live="polite">Preparing your card…</p>
+      <div class="sh-controls">
+        <div class="sh-row" role="group" aria-label="Bottom spotlight">
+          <span class="sh-lbl">Bottom strip</span>
+          <div class="sh-chips" id="shareHooks">
+            <button type="button" data-hook="quote" aria-pressed="true">Quote</button>
+            <button type="button" data-hook="toxic" aria-pressed="false">Toxic Trait</button>
+            <button type="button" data-hook="phrase" aria-pressed="false">Catchphrase</button>
+          </div>
+        </div>
+        <div class="sh-row" role="group" aria-label="Card elf art">
+          <span class="sh-lbl">Card scene</span>
+          <div class="sh-chips" id="shareArts">
+            <button type="button" data-art="archetype" aria-pressed="true" id="shareArtArch">My Elf</button>
+            <button type="button" data-art="card-hearth" aria-pressed="false">Fireplace</button>
+            <button type="button" data-art="card-party" aria-pressed="false">After-Hours</button>
+            <button type="button" data-art="card-snow" aria-pressed="false">Snowfall</button>
+            <button type="button" data-art="crew" aria-pressed="false">5-Elf Crew</button>
+            <button type="button" data-art="card-sienna" aria-pressed="false">Sienna</button>
+            <button type="button" data-art="card-freya" aria-pressed="false">Freya</button>
+            <button type="button" data-art="card-sable" aria-pressed="false">Sable</button>
+            <button type="button" data-art="mischief" aria-pressed="false">Vesper</button>
+          </div>
+        </div>
+      </div>
+      <div class="sh-btns">
+        <button type="button" class="cta sh-open" id="shareOpenX"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2.2h3.3l-7.2 8.3 8.5 11.3h-6.6l-5.2-6.8-6 6.8H1.7l7.7-8.8L1.3 2.2h6.8l4.7 6.2zm-1.2 17.6h1.8L7.2 4.1H5.3z"/></svg><span>Open X Composer</span></button>
+        <div class="sh-subbtns">
+          <button type="button" class="sh-btn" id="shareCopyBtn">Copy PNG</button>
+          <button type="button" class="sh-btn" id="shareSaveBtn">Download PNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sr" id="live" aria-live="polite"></div>
+<audio id="track" preload="auto"></audio>
+
+<script>
+const DATA = __DATA_JSON__;
+const ASSETS = { art: {}, matte: {} };
+const PLAYLIST = __PLAYLIST_JSON__; /* titles only: each song's sound follows after the deck, through __awAddTrack */
+ASSETS.art[__HERO_NAME_JSON__] = document.getElementById("bootHero")?.getAttribute("src") || ""; /* the splash picture is also the finale's, so it is in this file once */
+window.__awBoot.step(14, "Reading your __YEAR__ logs…");
+</script>
+__ASSET_CHUNKS__
+<script>
+__JS__
+</script>
+__AUDIO_CHUNKS__
+</body>
+</html>

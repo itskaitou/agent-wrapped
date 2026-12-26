@@ -1,0 +1,124 @@
+#!/usr/bin/env python3
+"""
+agent-wrapped — One-command launcher for Agent Wrapped 2026 (Holiday Edition).
+100% local, zero dependencies, never sends data anywhere.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import platform
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SCAN = ROOT / "scripts" / "scan.py"
+BUILD = ROOT / "scripts" / "build_wrapped.py"
+
+
+def open_in_browser(path: Path) -> None:
+    url = path.resolve().as_uri()
+    sys_name = platform.system()
+    if sys_name == "Darwin":
+        subprocess.Popen(["open", str(path)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    elif sys_name == "Windows":
+        os.startfile(str(path))  # type: ignore[attr-defined]
+    else:
+        for opener in ("xdg-open", "gio"):
+            if subprocess.run(["which", opener], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
+                cmd = [opener, "open", url] if opener == "gio" else [opener, url]
+                subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                return
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="Generate your local 2026 Agent Wrapped HTML deck.")
+    ap.add_argument("--year", type=int, default=2026, help="Year to scan (default: 2026)")
+    ap.add_argument("--demo", action="store_true", help="Build with rich demo data instead of scanning")
+    ap.add_argument("--out", type=str, default="", help="Output HTML path (default: ./agent-wrapped-YEAR.html)")
+    ap.add_argument("--letter", type=str, default="", help="Optional personalized holiday note from your agent")
+    ap.add_argument("--anecdotes", type=str, default="", help="Optional JSON file of personal stories for slides 9 and 10 (see SKILL.md)")
+    songs = ap.add_mutually_exclusive_group()
+    songs.add_argument("--music", type=str, default="", help="Embed this one song instead of the built-in playlist (.mp3, .ogg, .m4a, .opus)")
+    songs.add_argument("--no-music", action="store_true", help="Embed no songs; a built-in lo-fi loop plays instead")
+    ap.add_argument("--extra-git-root", action="append", default=[], help="Extra folder to scan for git repos")
+    ap.add_argument("--extra-claude-dir", action="append", default=[], help="Extra folder containing mirrored/archived Claude Code .jsonl sessions (repeatable)")
+    ap.add_argument("--extra-codex-dir", action="append", default=[], help="Extra Codex profile/session folder such as ~/.codex2 (repeatable)")
+    ap.add_argument("--tz", type=str, default="", help="Override timezone for hourly/night stats (e.g. America/Los_Angeles, Pacific, -08:00)")
+    ap.add_argument("--project-aliases", type=str, default="", help="Optional JSON file mapping alternate project folder names to canonical names")
+    ap.add_argument("--include-graveyard-names", action="store_true", help="Include raw 1-day project folder names in graveyard_samples")
+    ap.add_argument("--author-email", action="append", default=[], help="Extra git author email to include (repeatable)")
+    ap.add_argument("--git-author", action="append", default=[], help="Extra git author name/email substring to include (repeatable)")
+    ap.add_argument("--merge", nargs="+", default=[], help="Merge multiple wrapped_data.json files instead of scanning")
+    ap.add_argument("--candidates-out", type=str, default="", help="Optional path to write Stage-1 scrubbed candidates JSON")
+    ap.add_argument("--inspect", type=str, default="", help="Inspect a candidate ID from --candidates JSON and exit")
+    ap.add_argument("--candidates", type=str, default="", help="Path to candidates.json for --inspect")
+    ap.add_argument("--seed", type=int, default=None, help="Optional RNG seed for candidate variety; defaults to a fresh seed per run")
+    ap.add_argument("--no-open", action="store_true", help="Do not auto-open browser")
+    args = ap.parse_args()
+
+    # Pass-through --inspect mode
+    if args.inspect:
+        cmd = [sys.executable, str(SCAN), "--inspect", args.inspect]
+        if args.candidates:
+            cmd += ["--candidates", args.candidates]
+        subprocess.check_call(cmd)
+        return 0
+
+    if args.anecdotes and not Path(args.anecdotes).expanduser().is_file():
+        ap.error(f"anecdotes file not found: {args.anecdotes}")  # before the scan, not after it
+
+    out_html = Path(args.out).expanduser().resolve() if args.out else (Path.cwd() / f"agent-wrapped-{args.year}.html")
+    with tempfile.TemporaryDirectory(prefix="agent-wrapped-") as td:
+        data_json = Path(td) / "wrapped_data.json"
+        scan_cmd = [sys.executable, str(SCAN), "--year", str(args.year), "--out", str(data_json)]
+        if args.merge:
+            scan_cmd += ["--merge", *args.merge]
+        elif args.demo:
+            scan_cmd.append("--demo")
+        for g in args.extra_git_root:
+            scan_cmd += ["--extra-git-root", g]
+        for cd in args.extra_claude_dir:
+            scan_cmd += ["--extra-claude-dir", cd]
+        for cxd in args.extra_codex_dir:
+            scan_cmd += ["--extra-codex-dir", cxd]
+        if args.tz:
+            scan_cmd += ["--tz", args.tz]
+        if args.project_aliases:
+            scan_cmd += ["--project-aliases", args.project_aliases]
+        if args.include_graveyard_names:
+            scan_cmd.append("--include-graveyard-names")
+        for ae in args.author_email:
+            scan_cmd += ["--author-email", ae]
+        for ga in args.git_author:
+            scan_cmd += ["--git-author", ga]
+        if args.candidates_out:
+            scan_cmd += ["--candidates-out", args.candidates_out]
+        if args.seed is not None:
+            scan_cmd += ["--seed", str(args.seed)]
+        subprocess.check_call(scan_cmd)
+
+        build_cmd = [sys.executable, str(BUILD), "--data", str(data_json), "--out", str(out_html)]
+        if args.letter:
+            build_cmd += ["--letter", args.letter]
+        if args.anecdotes:
+            build_cmd += ["--anecdotes", args.anecdotes]
+        cand_for_verify = args.candidates or args.candidates_out
+        if cand_for_verify and args.anecdotes:
+            build_cmd += ["--candidates", cand_for_verify]
+        if args.music:
+            build_cmd += ["--music", args.music]
+        if args.no_music:
+            build_cmd.append("--no-music")
+        subprocess.check_call(build_cmd)
+
+    print(f"Ready: {out_html}")
+    if not args.no_open:
+        open_in_browser(out_html)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
